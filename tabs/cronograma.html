@@ -4,24 +4,43 @@
 .cg-switch button[aria-pressed=true]{background:var(--b-900);color:white}
 #cg-audit .controls{flex-wrap:wrap}
 #cg-audit .sel{max-width:100%}
-#cg-search{flex:1;min-width:170px}
-#cg-audit td{white-space:normal;overflow-wrap:anywhere}
-#cg-audit a{color:var(--b-700);font-size:12px}
-#cg-audit .cg-open{background:none;color:var(--b-900);border:none;cursor:pointer;font:inherit;font-weight:900;text-align:left;padding:5px 0}
-#cg-audit .cg-detail td{background:var(--b-50);padding:18px}
-.cg-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:0}
-.cg-detail dt{font-size:11px;text-transform:uppercase;color:var(--b-700);font-weight:900}
-.cg-detail dd{margin:4px 0;line-height:1.5}
-.cg-risk{display:inline-block;border-radius:14px;padding:4px 10px;background:#e4f6ef;color:#14634b;font-weight:800}
-.cg-risk.high{background:#ffe7e9;color:#a42b40}
-.cg-risk.med{background:#fff1da;color:#805009}
-#cg-result{font-weight:800;color:var(--b-800);font-size:13px}
-@media(max-width:740px){
-#cg-audit table,#cg-audit tbody,#cg-audit tr,#cg-audit td{display:block;width:100%;min-width:0}
-#cg-audit thead{display:none}
-#cg-audit tr{padding:10px 0;border-bottom:2px solid var(--line)}
-#cg-audit td{border:0;padding:4px 14px}
-#cg-audit td[data-label]::before{content:attr(data-label) "  ";font-weight:800;color:var(--muted)}
+#cg-search{flex:1;min-width:170px;border:1px solid var(--b-200);border-radius:11px;padding:10px 14px;font:inherit;font-size:14px;background:#f6fbfe;color:var(--b-900)}
+
+#cg-result{font-weight:800;font-size:13px}
+#cg-summary{display:flex;flex-wrap:wrap;gap:10px 25px;padding:15px 28px 0}
+#cg-summary span{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#49677a}
+#cg-summary b{font:600 21px var(--font-display);color:var(--b-900)}
+#cg-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:18px;padding:20px 28px 32px}
+.cg-unit{--tone:#18835e;--wash:#e5f8f0;display:flex;flex-direction:column;min-width:0;justify-content:space-between;gap:16px;min-height:236px;padding:20px;color:var(--b-900)}
+.cg-unit.high{--tone:#b92e48;--wash:#ffedf0}
+.cg-unit.med{--tone:#965810;--wash:#fff3da}
+.cg-unit.card::before{background:linear-gradient(90deg,var(--tone),color-mix(in srgb,var(--tone),white 40%));height:5px}
+.cg-unit header,.cg-unit footer,.cg-fig{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cg-unit header{font-size:11px;font-weight:900}
+.cg-unit header span{color:var(--tone);background:var(--wash);padding:5px 9px;border-radius:20px}
+.cg-unit h3,#cg-modal h2{font:600 21px/1.15 var(--font-display);margin:0 0 3px}
+.cg-unit a{color:#12698a;font-weight:800;font-size:13px;text-decoration:none;overflow-wrap:anywhere;position:relative;z-index:1}
+.cg-unit a:hover{text-decoration:underline}
+.cg-fig{align-items:flex-start}
+.cg-fig div{flex:1}
+.cg-fig div+div{border-left:1px solid var(--line);padding-left:14px}
+.cg-fig b{display:block;font:600 23px/1.2 var(--font-display);white-space:nowrap}
+.cg-fig small,.cg-unit footer{color:#567387;font-size:11px;font-weight:800}
+.cg-unit footer span{color:#526d7e}
+.cg-unit footer{background:transparent;padding:0;text-align:left;letter-spacing:normal;border-top:1px solid var(--line);padding-top:12px}
+.cg-unit button,#cg-modal button{border:0;background:none;font:inherit;padding:0;white-space:nowrap;font-size:12px;font-weight:900;color:#086789;cursor:pointer}
+.cg-unit button::after{content:"";position:absolute;inset:0}
+.cg-unit:focus-within{outline:2px solid var(--b-500)}
+#cg-modal{margin:auto;width:min(720px,94vw);max-height:85dvh;padding:0;border:none;border-radius:20px;color:var(--b-900);box-shadow:var(--sh-lg)}
+#cg-modal::backdrop{background:#092e45a6}
+#cg-modal header{position:sticky;top:0;background:white;padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+#cg-modal dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px;padding:22px;margin:0}
+#cg-modal dt{font-size:11px;text-transform:uppercase;color:var(--b-700);font-weight:900}
+#cg-modal dd{margin:4px 0;line-height:1.5;overflow-wrap:anywhere;font-size:14px}
+@media(max-width:600px){
+#cg-rows{padding:14px;gap:14px;grid-template-columns:1fr}
+#cg-summary{display:grid;grid-template-columns:1fr 1fr;padding:12px 14px 0;gap:6px}
+.cg-unit{min-height:0;gap:12px}
 }
 </style>
 <div class="cg-switch">
@@ -30,7 +49,7 @@
 </div>
 <section id="cg-audit">
 <div class="subheader"><div><div class="sh-title">Auditoria do Instagram · 07/12/2026</div>
-<div class="sh-sub">Dados da planilha Auditoria_50_ativas. Selecione uma franquia para ver os 18 campos. Resultados parciais não confirmam a última postagem.</div></div></div>
+<div class="sh-sub">Abra um card para ver a análise completa.</div></div></div>
 <div class="cards-grid" id="cg-summary"></div>
 <div class="controls">
 <input class="sel" id="cg-search" type="search" aria-label="Buscar franquia ou perfil" placeholder="Buscar franquia ou @">
@@ -39,7 +58,8 @@
 <button class="btn btn-ghost" onclick="cgReset()">Limpar filtros</button>
 <span id="cg-result" aria-live="polite">Carregando…</span>
 </div>
-<div class="tbl-wrap"><table><thead><tr><th>Franquia e perfil</th><th>Status geral</th><th>Seguidores</th><th>Risco</th><th>Prioridade</th></tr></thead><tbody id="cg-rows"></tbody></table></div>
+<div id="cg-rows"></div>
+<dialog id="cg-modal" aria-labelledby="cg-title"><header><h2 id="cg-title"></h2><button onclick="cgEl('modal').close()">Fechar ×</button></header><dl id="cg-fields"></dl></dialog>
 </section>
 <section id="cg-live" hidden>
   <div class="subheader">

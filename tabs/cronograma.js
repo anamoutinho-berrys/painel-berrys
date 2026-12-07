@@ -300,7 +300,7 @@ async function cgLoadAudit() {
     const cards = [['Perfis auditados',cgAudit.length],['Prioridade 1',count(r=>cgPriority(r)==='1')],
       ['Risco alto ou muito alto',count(r=>['Alto','Muito alto'].includes(r.Risco))],
       ['Dias parados não calculáveis',count(r=>r['Dias parado']==='Não calculável')]];
-    cgEl('summary').innerHTML = cards.map(([title,n],i)=>`<div class="card c${i+1}"><div class="lbl">${title}</div><div class="val">${n}</div></div>`).join('');
+    cgEl('summary').innerHTML = cards.map(([title,n])=>`<span><b>${n}</b>${title}</span>`).join('');
     for (const risk of [...new Set(cgAudit.map(r=>r.Risco))].sort((a,b)=>a.localeCompare(b,'pt-BR')))
       cgEl('risk').add(new Option(risk,risk));
     for (const p of [...new Set(cgAudit.map(cgPriority))].sort())
@@ -325,49 +325,43 @@ function cgRenderAudit() {
   cgEl('result').textContent = rows.length ? rows.length+' de '+cgAudit.length+' perfis' : 'Nenhum perfil encontrado';
   const body = cgEl('rows');
   body.replaceChildren();
-  rows.forEach((r,i)=>{
-    const row = body.insertRow(), name = row.insertCell();
-    const button = document.createElement('button');
-    button.className = 'cg-open';
-    button.setAttribute('aria-expanded','false');
-    button.textContent = '▸ '+r.Franquia;
-    const link = document.createElement('a');
-    link.href = r['Link do perfil'];
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = r['@'];
-    name.append(button,document.createElement('br'),link);
-    const cell = (label,text)=>{
-      const td = row.insertCell();
-      td.dataset.label = label;
-      td.textContent = text;
-      return td;
-    };
-    cell('Status',r['Status geral']);
-    cell('Seguidores',/^\d+$/.test(r.Seguidores) ? fmtN(+r.Seguidores) : r.Seguidores);
-    const badge = document.createElement('span');
-    badge.className = 'cg-risk '+(['Muito alto','Alto'].includes(r.Risco)?'high':/Médio|Moderado/i.test(r.Risco)?'med':'');
-    badge.textContent = r.Risco;
-    cell('Risco','').append(badge);
-    cell('Prioridade',cgPriority(r));
-    button.onclick = ()=>{
-      const open = button.getAttribute('aria-expanded')==='true';
-      button.setAttribute('aria-expanded',String(!open));
-      button.textContent = (open?'▸ ':'▾ ')+r.Franquia;
-      if (open) { row.nextElementSibling.remove(); return; }
-      const details = document.createElement('tr');
-      details.className = 'cg-detail';
-      const td = details.insertCell();
-      td.colSpan = 5;
-      const dl = document.createElement('dl');
-      for (const [k,v] of Object.entries(r)) {
-        const dt = document.createElement('dt'), dd = document.createElement('dd');
-        dt.textContent = k;
-        dd.textContent = v || '—';
-        dl.append(dt,dd);
-      }
-      td.append(dl);
-      row.after(details);
-    };
-  });
+  for (const r of rows) {
+    const card = document.createElement('article');
+    const tone = ['Muito alto','Alto'].includes(r.Risco) ? 'high' : ['Baixo','Baixo-médio','Baixo-moderado','Médio-baixo'].includes(r.Risco) ? 'low' : 'med';
+    card.className = 'card cg-unit '+tone;
+    card.innerHTML = `<header><span></span><strong></strong></header>
+      <div><h3></h3><a target="_blank" rel="noopener noreferrer"></a></div>
+      <div class="cg-fig"><div><b></b><small>Seguidores</small></div>
+      <div><b></b><small>Último post localizado</small></div></div>
+      <footer><span></span><button>Ver detalhes →</button></footer>`;
+    const el = selector => card.querySelector(selector);
+    el('header span').textContent = 'Risco '+r.Risco.toLowerCase();
+    el('strong').textContent = 'Prioridade '+cgPriority(r);
+    el('h3').textContent = r.Franquia;
+    el('a').href = r['Link do perfil'];
+    el('a').textContent = r['@'];
+    const followers = parseInt(r.Seguidores,10);
+    el('b').textContent = Number.isFinite(followers) ? (/^\d+$/.test(r.Seguidores)?'':'≈ ')+fmtN(followers) : '—';
+    const days = parseInt(r['Dias parado'],10);
+    el('.cg-fig div+div b').textContent = !Number.isFinite(days) ? '—' : days===0 ? '07/12' : days===1 ? '06/12' : days+' dias';
+    el('footer span').textContent = !Number.isFinite(days) ? (/perfil não confirmado/i.test(r['Status geral'])?'Perfil não confirmado':/sem post próprio/i.test(r['Status geral'])?'Post não localizado':'Sem confirmação') : /verificado na grade/i.test(r['Status geral']) ? 'Grade verificada' : 'Dados parciais';
+    el('button').setAttribute('aria-label','Ver detalhes de '+r.Franquia);
+    el('button').onclick = () => cgOpenProfile(r);
+    body.append(card);
+  }
+}
+
+function cgOpenProfile(r) {
+  cgEl('title').textContent = r.Franquia;
+  const fields = cgEl('fields');
+  fields.replaceChildren();
+  for (const [key,value] of Object.entries(r)) {
+    const group = document.createElement('div');
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = key;
+    dd.textContent = value || '—';
+    group.append(dt,dd);
+    fields.append(group);
+  }
+  cgEl('modal').showModal();
 }
