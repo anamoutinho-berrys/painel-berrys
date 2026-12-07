@@ -80,7 +80,7 @@ function cgEdgeFailed(edge) { cgEdgeFails[edge] = (cgEdgeFails[edge] || 0) + 1; 
 
 function init_cronograma() {
   paintTodayDate('cg-date-display');
-  cgFetch();
+  cgLoadAudit();
 }
 
 // Busca com concorrência limitada — várias contas de uma vez bate em limite
@@ -276,4 +276,98 @@ function cgRender() {
       <td><span class="pill ${bothOk ? 'pill-card' : 'pill-unk'}" style="${bothOk ? 'background:var(--green);color:#fff;' : 'background:#FDECEC;color:#C5364C;'}">${bothOk ? '✓ em dia' : '⚠️ abaixo da meta'}</span></td>
     </tr>`;
   }).join('');
+}
+
+let cgAudit = [], cgLiveStarted = false;
+const cgEl = id => document.getElementById('cg-'+id);
+const cgNorm = v => v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cgPriority = r => r.Prioridade.split(/\s/)[0];
+
+function cgView(live) {
+  cgEl('audit').hidden = live;
+  cgEl('live').hidden = !live;
+  cgEl('show-audit').setAttribute('aria-pressed', String(!live));
+  cgEl('show-live').setAttribute('aria-pressed', String(live));
+  if (live && !cgLiveStarted) { cgLiveStarted = true; cgFetch(); }
+}
+
+async function cgLoadAudit() {
+  try {
+    const res = await fetch('data/auditoria-ig.json');
+    if (!res.ok) throw new Error(res.status);
+    cgAudit = await res.json();
+    const count = fn => cgAudit.filter(fn).length;
+    const cards = [['Perfis auditados',cgAudit.length],['Prioridade 1',count(r=>cgPriority(r)==='1')],
+      ['Risco alto ou muito alto',count(r=>['Alto','Muito alto'].includes(r.Risco))],
+      ['Dias parados não calculáveis',count(r=>r['Dias parado']==='Não calculável')]];
+    cgEl('summary').innerHTML = cards.map(([title,n],i)=>`<div class="card c${i+1}"><div class="lbl">${title}</div><div class="val">${n}</div></div>`).join('');
+    for (const risk of [...new Set(cgAudit.map(r=>r.Risco))].sort((a,b)=>a.localeCompare(b,'pt-BR')))
+      cgEl('risk').add(new Option(risk,risk));
+    for (const p of [...new Set(cgAudit.map(cgPriority))].sort())
+      cgEl('priority').add(new Option('Prioridade '+p,p));
+    for (const id of ['search','risk','priority']) cgEl(id).oninput = cgRenderAudit;
+    cgRenderAudit();
+  } catch (err) {
+    cgEl('result').textContent = 'Não foi possível carregar a auditoria. Recarregue a página.';
+    console.error(err);
+  }
+}
+
+function cgReset() {
+  for (const id of ['search','risk','priority']) cgEl(id).value = '';
+  cgRenderAudit();
+}
+
+function cgRenderAudit() {
+  const query = cgNorm(cgEl('search').value.trim()), risk = cgEl('risk').value, p = cgEl('priority').value;
+  const rows = cgAudit.filter(r=>(!risk || risk===r.Risco) && (!p || p===cgPriority(r)) &&
+    cgNorm(r.Franquia+' '+r['@']).includes(query));
+  cgEl('result').textContent = rows.length ? rows.length+' de '+cgAudit.length+' perfis' : 'Nenhum perfil encontrado';
+  const body = cgEl('rows');
+  body.replaceChildren();
+  rows.forEach((r,i)=>{
+    const row = body.insertRow(), name = row.insertCell();
+    const button = document.createElement('button');
+    button.className = 'cg-open';
+    button.setAttribute('aria-expanded','false');
+    button.textContent = '▸ '+r.Franquia;
+    const link = document.createElement('a');
+    link.href = r['Link do perfil'];
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = r['@'];
+    name.append(button,document.createElement('br'),link);
+    const cell = (label,text)=>{
+      const td = row.insertCell();
+      td.dataset.label = label;
+      td.textContent = text;
+      return td;
+    };
+    cell('Status',r['Status geral']);
+    cell('Seguidores',/^\d+$/.test(r.Seguidores) ? fmtN(+r.Seguidores) : r.Seguidores);
+    const badge = document.createElement('span');
+    badge.className = 'cg-risk '+(['Muito alto','Alto'].includes(r.Risco)?'high':/Médio|Moderado/i.test(r.Risco)?'med':'');
+    badge.textContent = r.Risco;
+    cell('Risco','').append(badge);
+    cell('Prioridade',cgPriority(r));
+    button.onclick = ()=>{
+      const open = button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!open));
+      button.textContent = (open?'▸ ':'▾ ')+r.Franquia;
+      if (open) { row.nextElementSibling.remove(); return; }
+      const details = document.createElement('tr');
+      details.className = 'cg-detail';
+      const td = details.insertCell();
+      td.colSpan = 5;
+      const dl = document.createElement('dl');
+      for (const [k,v] of Object.entries(r)) {
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = k;
+        dd.textContent = v || '—';
+        dl.append(dt,dd);
+      }
+      td.append(dl);
+      row.after(details);
+    };
+  });
 }
