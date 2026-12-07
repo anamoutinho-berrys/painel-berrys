@@ -1,0 +1,20 @@
+[
+  {
+    "cidade": "Jaíba",
+    "data": "2026-12-10"
+  },
+  {
+    "cidade": "João Pessoa",
+    "data": "2026-12-16"
+  },
+  {
+    "cidade": "Betim",
+    "ref": "2026-12-17",
+    "previsao": "Prevista para 17/12/2026 (data a confirmar)"
+  },
+  {
+    "cidade": "Apucarana",
+    "ref": "2027-01-01",
+    "previsao": "Prevista para janeiro de 2027 (data a confirmar)"
+  }
+]
