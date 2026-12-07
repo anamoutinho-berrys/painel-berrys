@@ -1,3 +1,47 @@
+<style>
+#cg-audit[hidden],#cg-live[hidden]{display:none}
+.cg-switch{display:flex;gap:8px;padding:14px clamp(14px,3vw,28px);background:white;flex-wrap:wrap}
+.cg-switch button[aria-pressed=true]{background:var(--b-900);color:white}
+#cg-audit .controls{flex-wrap:wrap}
+#cg-audit .sel{max-width:100%}
+#cg-search{flex:1;min-width:170px}
+#cg-audit td{white-space:normal;overflow-wrap:anywhere}
+#cg-audit a{color:var(--b-700);font-size:12px}
+#cg-audit .cg-open{background:none;color:var(--b-900);border:none;cursor:pointer;font:inherit;font-weight:900;text-align:left;padding:5px 0}
+#cg-audit .cg-detail td{background:var(--b-50);padding:18px}
+.cg-detail dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin:0}
+.cg-detail dt{font-size:11px;text-transform:uppercase;color:var(--b-700);font-weight:900}
+.cg-detail dd{margin:4px 0;line-height:1.5}
+.cg-risk{display:inline-block;border-radius:14px;padding:4px 10px;background:#e4f6ef;color:#14634b;font-weight:800}
+.cg-risk.high{background:#ffe7e9;color:#a42b40}
+.cg-risk.med{background:#fff1da;color:#805009}
+#cg-result{font-weight:800;color:var(--b-800);font-size:13px}
+@media(max-width:740px){
+#cg-audit table,#cg-audit tbody,#cg-audit tr,#cg-audit td{display:block;width:100%;min-width:0}
+#cg-audit thead{display:none}
+#cg-audit tr{padding:10px 0;border-bottom:2px solid var(--line)}
+#cg-audit td{border:0;padding:4px 14px}
+#cg-audit td[data-label]::before{content:attr(data-label) "  ";font-weight:800;color:var(--muted)}
+}
+</style>
+<div class="cg-switch">
+<button class="btn" id="cg-show-audit" aria-pressed="true" onclick="cgView(false)">Auditoria dos perfis</button>
+<button class="btn" id="cg-show-live" aria-pressed="false" onclick="cgView(true)">Reels e posts ao vivo</button>
+</div>
+<section id="cg-audit">
+<div class="subheader"><div><div class="sh-title">Auditoria do Instagram · 07/12/2026</div>
+<div class="sh-sub">Dados da planilha Auditoria_50_ativas. Selecione uma franquia para ver os 18 campos. Resultados parciais não confirmam a última postagem.</div></div></div>
+<div class="cards-grid" id="cg-summary"></div>
+<div class="controls">
+<input class="sel" id="cg-search" type="search" aria-label="Buscar franquia ou perfil" placeholder="Buscar franquia ou @">
+<select class="sel" id="cg-risk" aria-label="Risco"><option value="">Todos os riscos</option></select>
+<select class="sel" id="cg-priority" aria-label="Prioridade"><option value="">Todas as prioridades</option></select>
+<button class="btn btn-ghost" onclick="cgReset()">Limpar filtros</button>
+<span id="cg-result" aria-live="polite">Carregando…</span>
+</div>
+<div class="tbl-wrap"><table><thead><tr><th>Franquia e perfil</th><th>Status geral</th><th>Seguidores</th><th>Risco</th><th>Prioridade</th></tr></thead><tbody id="cg-rows"></tbody></table></div>
+</section>
+<section id="cg-live" hidden>
   <div class="subheader">
     <div>
       <div class="sh-title">CRONOGRAMA IG – ADERÊNCIA DOS FRANQUEADOS</div>
@@ -49,3 +93,5 @@
     Unidades sem conta de anúncios cadastrada ou sem Instagram vinculado a ela aparecem como "erro" na tabela. &nbsp;·&nbsp;
     A API só devolve os últimos 50 posts por consulta — em "Este mês"/"Mês passado" contas muito ativas podem sair subcontadas.
   </div>
+
+</section>
