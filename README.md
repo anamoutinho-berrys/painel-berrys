@@ -142,3 +142,14 @@ explicando isso, em vez de quebrar silenciosamente.
 3. No `index.html`: adicione o botão de navegação (`onclick="goTab('chave',this)"`),
    a `<div id="tab-chave" class="tab-page"></div>` vazia, e uma entrada em
    `TAB_FILE` mapeando `'chave' → 'nome-da-aba'`.
+
+## Gestão de unidades
+
+O investimento padrão de uma nova unidade é R$1.000/mês, salvo valor informado
+pela gestão. Betim usa a conta 1299333372282697; Jaíba está com a conta bloqueada.
+Maceió e Praia do Francês estão pausadas por tempo indeterminado.
+
+Em `ACCOUNTS`, `status: "paused"`, `"blocked"` ou `"pending"` mantém o cadastro
+visível nos Saldos, mas o exclui das cobranças, totais ativos, consultas Meta e
+checagem automática de boletos. Sem `status`, a unidade está ativa. Ao reativar,
+atualize também `ACCOUNT_IDS` em `api/check-boletos.js` e `CG_UNITS` no Cronograma.

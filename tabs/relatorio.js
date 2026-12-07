@@ -509,7 +509,7 @@ async function relFetch() {
   const dateParams = getRelDateParams();
   if (!dateParams) { alert('Preencha as datas de início e fim.'); return; }
 
-  const valid = ACCOUNTS.filter(a => a.id && !a.card);
+  const valid = ACCOUNTS.filter(a => isManagedActive(a) && a.id && !a.card);
   const networkAdsData = [];
   relRows = valid.map(acc => ({ name: unitDisplayName(acc.name).toUpperCase(), loading: true, s: null }));
   renderRelTable();

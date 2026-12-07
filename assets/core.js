@@ -11,12 +11,11 @@ const ACCOUNTS = [
   { name:"Berry's MOC Centro",             id:"26769229962779082", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=26769229962779082", mensal:1000 },
   { name:"Berry's Goiânia Alto da Glória", id:"1572310324316523",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1572310324316523", mensal:1000 },
   { name:"Berry's Guanambi",               id:"3413870375457406",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3413870375457406", mensal:1000 },
-  { name:"Berry's Maceió",                 id:"3407509682745878",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3407509682745878", mensal:1500 },
+  { name:"Berry's Maceió",                 id:"3407509682745878",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3407509682745878", mensal:1500, status:"paused" },
   { name:"Berry's Savassi",                id:"2571185629974578",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2571185629974578", mensal:1500 }, // conta nova (boleto) — antiga: 385985127004742 (cartão)
 { name:"Berry's Luiz Eduardo Magalhães", id:"1302436505232971", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1302436505232971", mensal:1000 },  { name:"Berry's Recife",                 id:"1320841319338526",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1320841319338526", card:true, mensal:1000 },
   { name:"Berry's Bocaiuva",               id:"1945459296360552",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1945459296360552", mensal:1000 },
   { name:"Berry's Campinas",               id:"815737430504184",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=815737430504184", mensal:1000 },
-  { name:"Berry's Pirapora",               id:"898087053113777",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=898087053113777", mensal:1000 },
   { name:"Berry's Uberaba",                id:"2056137371779479",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2056137371779479", mensal:1000 }, // conta nova — antiga: 5326782910767622
   { name:"Berry's Januária",               id:"1185830483132999",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1185830483132999", mensal:1000 },
   { name:"Berry's Aracaju",                id:"855614106933266",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=855614106933266", mensal:1000 },
@@ -31,17 +30,9 @@ const ACCOUNTS = [
   { name:"Berry's Lauro de Freitas",       id:"930248282851717",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=930248282851717", mensal:1000 },
   { name:"Berry's Salvador",               id:"1228370282243542",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1228370282243542", mensal:2000 },
   { name:"Berry's Águas Claras",           id:"477466964832908",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=477466964832908", mensal:600 },
-  { name:"Berry's Praia do Francês",       id:"973653235719636",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=973653235719636", mensal:1000 },
+  { name:"Berry's Praia do Francês",       id:"973653235719636",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=973653235719636", mensal:1000, status:"paused" },
   { name:"Berry's BH Castelo",             id:"1665359047899564",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1665359047899564", mensal:1000 },
   { name:"Berry's Governador Valadares",   id:"807970628972520",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=807970628972520", mensal:1000 },
-  { name:"Berry's ParkShopping Campo Grande", id:"1462162855666666", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1462162855666666", mensal:1000 },
-  { name:"Berry's Shopping Jardins Aracaju",  id:"1299333372282697", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1299333372282697", mensal:1000 },
-  // unidades novas ainda sem conta de anúncios criada — aparecem nos Saldos
-  // como "sem conta"; assim que a conta sair, é só preencher id e mgr aqui.
-  { name:"Berry's Shopping Riomar Aracaju", id:"", mensal:1000 },
-  { name:"Berry's Shopping Tacaruna",       id:"", mensal:1000 },
-  { name:"Berry's Capim Dourado Shopping",  id:"", mensal:1000 },
-  { name:"Berry's RibeirãoShopping",        id:"", mensal:1000 },
   { name:"Berry's Divinópolis",             id:"1482029193728114",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1482029193728114", mensal:1000 },
   { name:"Berry's Arraial d'Ajuda",         id:"1549741276693032",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1549741276693032", mensal:1000 },
   { name:"Berry's Caldas Novas",            id:"27746459988357300", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=27746459988357300", mensal:1000 }, // pagou 2x o boleto
@@ -49,11 +40,22 @@ const ACCOUNTS = [
   { name:"Berry's Diamantina",              id:"1566311618134890",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1566311618134890", mensal:1000 },
   { name:"Berry's Sete Lagoas",             id:"894150533369622",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=894150533369622", mensal:1000 },
   { name:"Berry's Porteirinha",             id:"1647812710293068",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1647812710293068", mensal:1000 },
-  { name:"Berry's Porto de Galinhas",       id:"3159021090974481",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3159021090974481", mensal:1000 },
   { name:"Berry's Natal",                   id:"1970811886924193",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1970811886924193", mensal:1000 },
   { name:"Berry's Limeira",                 id:"1086582307340008",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1086582307340008", mensal:1000 },
+  { name:"Berry's Bueno", id:"4966446833582290", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=4966446833582290", mensal:1000 },
+  { name:"Berry's Uberlândia", id:"626980552873984", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=626980552873984", mensal:1000 },
+  { name:"Berry's João Pessoa", id:"2196570097564640", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2196570097564640", mensal:1000 },
+  { name:"Berry's Jaíba", id:"", mensal:1000, status:"blocked" },
+  { name:"Berry's Betim", id:"1299333372282697", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1299333372282697", mensal:1000 },
 ];
 
+
+// Sem status explícito, a unidade está ativa. Cadastros pausados/bloqueados
+// permanecem visíveis nos Saldos, fora da operação e das cobranças.
+function isManagedActive(acc) { return !acc.status || acc.status === 'active'; }
+function accountStatusLabel(acc) {
+  return ({ paused:'Pausada por tempo indeterminado', blocked:'Conta de anúncios bloqueada', pending:'Conta de anúncios pendente' })[acc.status] || '';
+}
 
 let fetchedData = {};
 

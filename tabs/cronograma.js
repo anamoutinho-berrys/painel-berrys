@@ -33,7 +33,7 @@ const CG_UNITS = [
   { name: "Berry's Guanambi",                     adAccountId: '3413870375457406' },
   { name: "Berry's Salvador",                     adAccountId: '1228370282243542' },
   { name: "Berry's Savassi",                      adAccountId: '2571185629974578' },
-  { name: "Berry's Maceió",                       adAccountId: '3407509682745878' },
+  { name: "Berry's Maceió",                       adAccountId: '3407509682745878', status: 'paused' },
   { name: "Berry's Campinas",                     adAccountId: '815737430504184' },
   { name: "Berry's Luiz Eduardo Magalhães",       adAccountId: '1302436505232971' },
   { name: "Berry's Januária",                     adAccountId: '1185830483132999' },
@@ -42,7 +42,6 @@ const CG_UNITS = [
   { name: "Berry's Aracaju",                      adAccountId: '855614106933266' },
   { name: "Berry's Bocaiuva",                     adAccountId: '1945459296360552' },
   { name: "Berry's Lauro de Freitas",             adAccountId: '930248282851717' },
-  { name: "Berry's Pirapora",                     adAccountId: '898087053113777' },
   { name: "Berry's Recife",                       adAccountId: '1320841319338526' },
   { name: "Berry's Salinas",                      adAccountId: '1675046163715555' },
   { name: "Berry's Janaúba",                      adAccountId: '988118436916274' },
@@ -53,17 +52,17 @@ const CG_UNITS = [
   { name: "Berry's Porto Seguro",                 adAccountId: '505755245757325' },
   { name: "Berry's Goiânia Alto da Glória",       adAccountId: '1572310324316523' },
   { name: "Berry's Uberaba",                      adAccountId: '2056137371779479' },
-  { name: "Berry's Praia do Francês",             adAccountId: '973653235719636' },
+  { name: "Berry's Praia do Francês",             adAccountId: '973653235719636', status: 'paused' },
   { name: "Berry's BH Castelo",                   adAccountId: '1665359047899564' },
   { name: "Berry's Governador Valadares",         adAccountId: '807970628972520' },
-  { name: "Berry's ParkShopping Campo Grande",    adAccountId: '1462162855666666' },
-  { name: "Berry's Shopping Jardins Aracaju",     adAccountId: '1299333372282697' },
-  { name: "Berry's Porto de Galinhas",             adAccountId: '3159021090974481' },
   { name: "Berry's Natal",                        adAccountId: '1970811886924193' },
   { name: "Berry's Limeira",                      adAccountId: '1086582307340008' },
-  { name: "Berry's Shopping Riomar Aracaju",      adAccountId: '', knownUser: 'berrysriomararacaju' },
-  { name: "Berry's Shopping Tacaruna",            adAccountId: '', knownUser: 'berrysshoppingtacaruna' },
-  { name: "Berry's RibeirãoShopping",             adAccountId: '', knownUser: 'berrys.ribeiraoshopping' },
+  { name: "Berry's MOC Shopping", adAccountId: "3794589237361601" },
+  { name: "Berry's Bueno", adAccountId: "4966446833582290" },
+  { name: "Berry's Uberlândia", adAccountId: "626980552873984" },
+  { name: "Berry's João Pessoa", adAccountId: "2196570097564640" },
+  { name: "Berry's Jaíba", adAccountId: "", status: "blocked" },
+  { name: "Berry's Betim", adAccountId: "1299333372282697" },
 ];
 
 let cgData = [];
@@ -174,6 +173,7 @@ async function cgResolveIg(adAccountId) {
 }
 
 async function cgFetchUnit(unit, since) {
+  if (!isManagedActive(unit)) return { ...unit, ok: false, error: accountStatusLabel(unit) };
   if (!unit.adAccountId) {
     return { ...unit, ok: false, error: 'sem conta de anúncios cadastrada' + (unit.knownUser ? ` (@ conhecido: ${unit.knownUser})` : '') };
   }
