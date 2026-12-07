@@ -42,7 +42,7 @@ const CG_UNITS = [
   { name: "Berry's Aracaju",                      adAccountId: '855614106933266' },
   { name: "Berry's Bocaiuva",                     adAccountId: '1945459296360552' },
   { name: "Berry's Lauro de Freitas",             adAccountId: '930248282851717' },
-  { name: "Berry's Recife",                       adAccountId: '1320841319338526' },
+  { name: "Berry's Recife",                       adAccountId: '1320841319338526', status: 'paused' },
   { name: "Berry's Salinas",                      adAccountId: '1675046163715555' },
   { name: "Berry's Janaúba",                      adAccountId: '988118436916274' },
   { name: "Berry's Contagem",                     adAccountId: '1512851600567325' },

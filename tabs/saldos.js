@@ -14,7 +14,7 @@ function isIncomplete(acc, d) {
 }
 
 function sortedAccounts() {
-  const rows = ACCOUNTS.map(acc => ({ acc, d: fetchedData[acc.id]||{} }));
+  const rows = ACCOUNTS.filter(acc => acc.status !== 'paused').map(acc => ({ acc, d: fetchedData[acc.id]||{} }));
   const complete   = rows.filter(r => !isIncomplete(r.acc, r.d));
   const incomplete = rows.filter(r =>  isIncomplete(r.acc, r.d));
   if (sortState.col) {
@@ -339,9 +339,18 @@ function renderBoletoHistory() {
   const tb   = document.getElementById('boleto-history-body');
   if (!wrap || !tb || !boletoLog) return;
   const rows = [];
+  // Datas civis em São Paulo: mantém inclusive o dia de 30 dias atrás.
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  const cutoff = new Date(today + 'T00:00:00Z');
+  cutoff.setUTCDate(cutoff.getUTCDate() - 30);
+  const cutoffDate = cutoff.toISOString().slice(0, 10);
   Object.entries(boletoLog.data).forEach(([id, entry]) => {
     const acc = ACCOUNTS.find(a=>a.id===id);
-    (entry.payments||[]).forEach(p => rows.push({ name: acc?acc.name:id, ...p }));
+    if (acc?.status === 'paused') return;
+    (entry.payments||[]).filter(p => p.date >= cutoffDate && p.date <= today)
+      .forEach(p => rows.push({ name: acc?acc.name:id, ...p }));
   });
   rows.sort((a,b) => b.date.localeCompare(a.date));
   if (!rows.length) { wrap.style.display='none'; return; }

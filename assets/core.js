@@ -13,7 +13,7 @@ const ACCOUNTS = [
   { name:"Berry's Guanambi",               id:"3413870375457406",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3413870375457406", mensal:1000 },
   { name:"Berry's Maceió",                 id:"3407509682745878",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=3407509682745878", mensal:1500, status:"paused" },
   { name:"Berry's Savassi",                id:"2571185629974578",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2571185629974578", mensal:1500 }, // conta nova (boleto) — antiga: 385985127004742 (cartão)
-{ name:"Berry's Luiz Eduardo Magalhães", id:"1302436505232971", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1302436505232971", mensal:1000 },  { name:"Berry's Recife",                 id:"1320841319338526",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1320841319338526", card:true, mensal:1000 },
+{ name:"Berry's Luiz Eduardo Magalhães", id:"1302436505232971", mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1302436505232971", mensal:1000 },  { name:"Berry's Recife",                 id:"1320841319338526",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1320841319338526", card:true, mensal:1000, status:"paused" },
   { name:"Berry's Bocaiuva",               id:"1945459296360552",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=1945459296360552", mensal:1000 },
   { name:"Berry's Campinas",               id:"815737430504184",   mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=815737430504184", mensal:1000 },
   { name:"Berry's Uberaba",                id:"2056137371779479",  mgr:"https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2056137371779479", mensal:1000 }, // conta nova — antiga: 5326782910767622
@@ -51,7 +51,7 @@ const ACCOUNTS = [
 
 
 // Sem status explícito, a unidade está ativa. Cadastros pausados/bloqueados
-// permanecem visíveis nos Saldos, fora da operação e das cobranças.
+// ficam fora da operação e das cobranças; pausadas têm uma aba própria.
 function isManagedActive(acc) { return !acc.status || acc.status === 'active'; }
 function accountStatusLabel(acc) {
   return ({ paused:'Pausada por tempo indeterminado', blocked:'Conta de anúncios bloqueada', pending:'Conta de anúncios pendente' })[acc.status] || '';
