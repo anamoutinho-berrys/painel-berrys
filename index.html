@@ -24,6 +24,7 @@
   </div>
   <nav class="tabs-nav">
     <button class="tab-btn active" onclick="goTab('saldos',this)">💰 Saldos <span class="badge">LIVE</span></button>
+    <button class="tab-btn" onclick="goTab('pausadas',this)">⏸ Unidades pausadas</button>
     <button class="tab-btn" onclick="goTab('relatorio',this)">📈 Dash Unidades <span class="badge">LIVE</span></button>
     <button class="tab-btn" onclick="goTab('brasil',this)">🇧🇷 Dash Franqueadora <span class="badge">LIVE</span></button>
     <button class="tab-btn" onclick="goTab('cronograma',this)">📅 Cronograma IG <span class="badge">LIVE</span></button>
@@ -37,6 +38,7 @@
 <!-- Cada <div id="tab-*"> começa vazio: o conteúdo de tabs/<aba>.html é injetado
      sob demanda pelo loadTab() em core.js, na primeira vez que a aba é aberta. -->
 <div id="tab-saldos" class="tab-page active"></div>
+<div id="tab-pausadas" class="tab-page"></div>
 <div id="tab-relatorio" class="tab-page"></div>
 <div id="tab-brasil" class="tab-page"></div>
 <div id="tab-cronograma" class="tab-page"></div>
@@ -55,6 +57,7 @@
 // chave da aba (a mesma usada em goTab/onclick) -> nome-base do arquivo em tabs/
 const TAB_FILE = {
   'saldos':        'saldos',
+  'pausadas':      'pausadas',
   'relatorio':      'relatorio',
   'brasil':         'brasil',
   'cronograma':     'cronograma',
