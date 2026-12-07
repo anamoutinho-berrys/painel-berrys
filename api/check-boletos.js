@@ -15,21 +15,48 @@
 //                 Vercel envia automaticamente nas execuções de cron).
 //
 // IMPORTANTE: a lista ACCOUNT_IDS abaixo precisa ser mantida em sincronia
-// com ACCOUNTS em assets/core.js (só as contas com id e sem `card:true`,
+// com ACCOUNTS em assets/core.js (só as contas ativas com id e sem `card:true`,
 // já que contas "cartão" não têm saldo pré-pago pra monitorar).
 // ============================================================================
 
 const ACCOUNT_IDS = [
-  '980007099641939', '26769229962779082', '1572310324316523', '3413870375457406',
-  '3407509682745878', '1302436505232971', '1945459296360552', '815737430504184',
-  '898087053113777', '2056137371779479', '1185830483132999', '855614106933266',
-  '1675046163715555', '1512851600567325', '988118436916274', '3794589237361601',
-  '547206184401772', '718790137924927', '1715718849282094', '505755245757325',
-  '930248282851717', '1228370282243542', '364524186711060', '477466964832908',
-  '2571185629974578', '973653235719636', '1665359047899564', '807970628972520',
-  '1462162855666666', '1299333372282697', '1482029193728114', '1549741276693032',
-  '27746459988357300', '979389858495936', '1566311618134890', '894150533369622',
-  '1647812710293068', '3159021090974481', '1970811886924193', '1086582307340008',
+  '980007099641939', // Berry's MOC Avenida
+  '26769229962779082', // Berry's MOC Centro
+  '1572310324316523', // Berry's Goiânia Alto da Glória
+  '3413870375457406', // Berry's Guanambi
+  '2571185629974578', // Berry's Savassi
+  '1302436505232971', // Berry's Luiz Eduardo Magalhães
+  '1945459296360552', // Berry's Bocaiuva
+  '815737430504184', // Berry's Campinas
+  '2056137371779479', // Berry's Uberaba
+  '1185830483132999', // Berry's Januária
+  '855614106933266', // Berry's Aracaju
+  '1675046163715555', // Berry's Salinas
+  '1512851600567325', // Berry's Contagem
+  '988118436916274', // Berry's Janauba
+  '3794589237361601', // Berry's MOC Shopping
+  '547206184401772', // Berry's Anápolis
+  '718790137924927', // Berry's Conquista
+  '1715718849282094', // Berry's Feira de Santana
+  '505755245757325', // Berry's Porto Seguro
+  '930248282851717', // Berry's Lauro de Freitas
+  '1228370282243542', // Berry's Salvador
+  '477466964832908', // Berry's Águas Claras
+  '1665359047899564', // Berry's BH Castelo
+  '807970628972520', // Berry's Governador Valadares
+  '1482029193728114', // Berry's Divinópolis
+  '1549741276693032', // Berry's Arraial d'Ajuda
+  '27746459988357300', // Berry's Caldas Novas
+  '979389858495936', // Berry's Juiz de Fora
+  '1566311618134890', // Berry's Diamantina
+  '894150533369622', // Berry's Sete Lagoas
+  '1647812710293068', // Berry's Porteirinha
+  '1970811886924193', // Berry's Natal
+  '1086582307340008', // Berry's Limeira
+  '4966446833582290', // Berry's Bueno
+  '626980552873984', // Berry's Uberlândia
+  '2196570097564640', // Berry's João Pessoa
+  '1299333372282697', // Berry's Betim
 ];
 
 const BOLETO_JUMP_MIN = 10; // R$ mínimo de aumento pra contar como pagamento (evita ruído)

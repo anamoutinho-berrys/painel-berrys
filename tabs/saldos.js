@@ -10,7 +10,7 @@ let sortState = { col: null, dir: 1 };
 // cartão (acc.card) puxam spend/saldo normalmente igual às demais — só não
 // entram no controle de boleto, que não existe pra pagamento por cartão.
 function isIncomplete(acc, d) {
-  return !acc.id || !!d.spendErr || !!d.balErr || !!d.postpaid;
+  return !isManagedActive(acc) || !acc.id || !!d.spendErr || !!d.balErr || !!d.postpaid;
 }
 
 function sortedAccounts() {
@@ -58,7 +58,8 @@ function nameCell(acc) {
   td.innerHTML = `<div class="sname">${acc.name}${acc.card?' <span class="pill pill-card">cartão</span>':''}</div>`
     +(acc.mgr?`<a class="slink" href="${acc.mgr}" target="_blank">↗ Gerenciador</a>`:'')
     +(acc.id&&!acc.card?` <a class="slink" href="${bcBillingUrl(acc)}" target="_blank">↗ Faturamento</a>`:'')
-    +(!acc.id?'<span class="pill pill-unk">sem conta</span>':'');
+    +(accountStatusLabel(acc)?` <span class="pill pill-unk">${accountStatusLabel(acc)}</span>`:(!acc.id?'<span class="pill pill-unk">sem conta</span>':''))
+    +(acc.mensal == null ? ' <span class="pill pill-unk">investimento mensal pendente</span>' : '');
   return td;
 }
 
@@ -82,7 +83,7 @@ const SALDO_CONFORTAVEL = 500;
 
 function motivosPendencia(acc, d) {
   if (!boletoLog) return [];                          // histórico ainda carregando
-  if (!acc.id || d.postpaid) return [];               // conta sem boleto (pós-paga/cartão)
+  if (!isManagedActive(acc) || !acc.id || acc.card || d.postpaid) return [];               // conta sem boleto (pós-paga/cartão)
   if (d.loading) return [];                           // ainda buscando: não classifica
   if (d.balance !== undefined && d.balance > SALDO_CONFORTAVEL) return [];
   const m = [];
@@ -132,9 +133,9 @@ function renderSaldosTable(rows) {
   rows.forEach(({acc,d}, idx) => {
     const tr = document.createElement('tr');
     const tmensal = document.createElement('td');
-    tmensal.className='num'; tmensal.textContent = acc.mensal ? fmt(acc.mensal) : '—';
+    tmensal.className='num'; tmensal.textContent = isManagedActive(acc) && acc.mensal ? fmt(acc.mensal) : '—';
     const ttax = document.createElement('td');
-    ttax.className='num tax'; ttax.textContent = acc.mensal ? fmt(acc.mensal*0.88) : '—';
+    ttax.className='num tax'; ttax.textContent = isManagedActive(acc) && acc.mensal ? fmt(acc.mensal*0.88) : '—';
     const tspend = document.createElement('td'); tspend.id='spend_'+(acc.id||'na'+idx);
     paintSpend(tspend, acc, d);
     const tbal = document.createElement('td'); tbal.id='bal_'+(acc.id||'na'+idx);
@@ -197,7 +198,7 @@ function renderPendentes(rows) {
         <span class="pend-dot${zerado?' zero':''}"></span>
         <span class="pend-nome">${nomeCurto(acc)}</span>
         <span class="pend-saldo ${saldo.cls}">${saldo.txt}</span>
-        <span class="pend-mensal">${acc.mensal ? fmt(acc.mensal) : '—'}</span>
+        <span class="pend-mensal">${isManagedActive(acc) && acc.mensal ? fmt(acc.mensal) : '—'}</span>
       </a>`;
   }).join('');
 }
@@ -238,6 +239,7 @@ function periodDays(preset) {
 // Vermelho só quando o valor investido é 0, ou quando foge >10% do
 // proporcional esperado pro período com base no valor mensal contratado.
 function isSpendWarn(acc, spend) {
+  if (!isManagedActive(acc)) return false;
   if (!spend) return true;
   if (!acc.mensal) return false;
   const preset = document.getElementById('date-preset')?.value;
@@ -249,6 +251,7 @@ function isSpendWarn(acc, spend) {
 }
 
 function paintSpend(td, acc, d) {
+  if (!isManagedActive(acc)) { td.innerHTML='<span class="cell-na">—</span>'; return; }
   if (!acc.id) { td.innerHTML='<span class="cell-na">—</span>'; return; }
   if (d.loading) { td.innerHTML='<div class="cell-load"><span class="spin"></span></div>'; return; }
   if (d.spendErr) {
@@ -266,6 +269,7 @@ function paintSpend(td, acc, d) {
 }
 
 function paintBalance(td, acc, d) {
+  if (!isManagedActive(acc)) { td.innerHTML='<span class="cell-na">—</span>'; return; }
   if (!acc.id)  { td.innerHTML='<span class="cell-na">—</span>'; return; }
   if (d.loading){ td.innerHTML='<div class="cell-load"><span class="spin"></span></div>'; return; }
   if (d.balErr) {
@@ -361,7 +365,7 @@ function renderBoletoHistory() {
 let bcLog = null;        // { data: {'2026-07': {accId: {gerado:'2026-07-17', enviado:'...'}}}, sha }
 let bcMonth = new Date().toISOString().slice(0,7);
 
-function bcEligible() { return ACCOUNTS.filter(a => a.id && !a.card); }
+function bcEligible() { return ACCOUNTS.filter(a => isManagedActive(a) && a.id && !a.card); }
 
 function bcBillingUrl(acc) {
   return `https://www.facebook.com/ads/manager/account_settings/account_billing/?act=${acc.id}`;
@@ -421,7 +425,7 @@ const bcFmtDay = iso => new Date(iso+'T00:00:00').toLocaleDateString('pt-BR',{da
 // principal de Saldos — contas no cartão ou sem conta não têm boleto.
 function bcCells(acc) {
   const tds = [0,1,2].map(() => document.createElement('td'));
-  if (!acc.id || acc.card) {
+  if (!isManagedActive(acc) || !acc.id || acc.card) {
     tds.forEach(td => td.innerHTML = '<span class="cell-na">—</span>');
     return tds;
   }
@@ -471,7 +475,7 @@ function onDateChange() {
 
 async function fetchAll() {
   const preset = document.getElementById('date-preset').value;
-  const valid  = ACCOUNTS.filter(a=>a.id);
+  const valid  = ACCOUNTS.filter(a=>isManagedActive(a) && a.id);
   valid.forEach(a => { fetchedData[a.id]={loading:true}; });
   renderSaldos();
   const pw=document.getElementById('prog-wrap'), pf=document.getElementById('prog-fill'), pl=document.getElementById('prog-lbl');
@@ -518,7 +522,7 @@ function refreshCells(id) {
 
 function updateSaldosSummary() {
   let tm=0,tt=0,ti=0,tb=0,hi=false,hb=false;
-  ACCOUNTS.forEach(acc => {
+  ACCOUNTS.filter(isManagedActive).forEach(acc => {
     const v = acc.mensal||0;
     tm+=v; tt+=v*0.88;
     if (acc.id) {
