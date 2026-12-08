@@ -350,7 +350,7 @@ function cgRenderAudit() {
     el('b').textContent = Number.isFinite(followers) ? (/^\d+$/.test(r.Seguidores)?'':'≈ ')+fmtN(followers) : '—';
     const days = parseInt(r['Dias parado'],10);
     el('.cg-fig div+div b').textContent = !Number.isFinite(days) ? '—' : days===0 ? '07/12' : days===1 ? '06/12' : days+' dias';
-    el('footer span').textContent = !Number.isFinite(days) ? (/perfil não confirmado/i.test(r['Status geral'])?'Perfil não confirmado':/sem post próprio/i.test(r['Status geral'])?'Post não localizado':'Sem confirmação') : /verificado na grade/i.test(r['Status geral']) ? 'Grade verificada' : 'Dados parciais';
+    el('footer span').textContent = !Number.isFinite(days) ? (/perfil não confirmado/i.test(r['Status geral'])?'Perfil não confirmado':/sem post próprio/i.test(r['Status geral'])?'Post não localizado':'Sem confirmação') : /confirmado ao vivo na grade/i.test(r['Último post confirmado']) ? 'Grade verificada' : 'Dados parciais';
     el('button').setAttribute('aria-label','Ver detalhes de '+r.Franquia);
     el('button').onclick = () => cgOpenProfile(r);
     body.append(card);
