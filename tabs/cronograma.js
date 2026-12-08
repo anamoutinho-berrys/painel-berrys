@@ -296,6 +296,12 @@ async function cgLoadAudit() {
     const res = await fetch('data/auditoria-ig.json');
     if (!res.ok) throw new Error(res.status);
     cgAudit = await res.json();
+    // Todos os perfis usam a mesma data de auditoria. Sem data, ficam no fim.
+    const elapsed = r => {
+      const days = parseInt(r['Dias parado'], 10);
+      return Number.isFinite(days) ? days : Infinity;
+    };
+    cgAudit.sort((a,b) => elapsed(a) - elapsed(b) || a.Franquia.localeCompare(b.Franquia, 'pt-BR'));
     const count = fn => cgAudit.filter(fn).length;
     const cards = [['Perfis auditados',cgAudit.length],['Prioridade 1',count(r=>cgPriority(r)==='1')],
       ['Risco alto ou muito alto',count(r=>['Alto','Muito alto'].includes(r.Risco))],
