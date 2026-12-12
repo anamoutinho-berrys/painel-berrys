@@ -1,7 +1,7 @@
 {
   "980007099641939": {
     "lastBalance": 5000,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-08",
@@ -31,8 +31,8 @@
     ]
   },
   "26769229962779082": {
-    "lastBalance": 337.06,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 326.08,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -58,7 +58,7 @@
   },
   "1572310324316523": {
     "lastBalance": 142.05,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -83,8 +83,8 @@
     ]
   },
   "3413870375457406": {
-    "lastBalance": 757.19,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 742.46,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -114,8 +114,8 @@
     "payments": []
   },
   "1302436505232971": {
-    "lastBalance": 272.82,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 263.59,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -141,7 +141,7 @@
   },
   "1945459296360552": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-09-09",
@@ -161,8 +161,8 @@
     ]
   },
   "815737430504184": {
-    "lastBalance": 463.93,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 448.39,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-06",
@@ -198,8 +198,8 @@
     ]
   },
   "1185830483132999": {
-    "lastBalance": 537.07,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 520.74,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -225,7 +225,7 @@
   },
   "855614106933266": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-10-08",
@@ -240,8 +240,8 @@
     ]
   },
   "1675046163715555": {
-    "lastBalance": 745.85,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 729.78,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-03",
@@ -266,9 +266,14 @@
     ]
   },
   "1512851600567325": {
-    "lastBalance": 1232.45,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 2224.51,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
+      {
+        "date": "2026-12-12",
+        "from": 1232.45,
+        "to": 2224.51
+      },
       {
         "date": "2026-12-08",
         "from": 273.58,
@@ -298,7 +303,7 @@
   },
   "988118436916274": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -318,8 +323,8 @@
     ]
   },
   "3794589237361601": {
-    "lastBalance": 881.15,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 865.85,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -340,7 +345,7 @@
   },
   "547206184401772": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -366,7 +371,7 @@
   },
   "718790137924927": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -391,8 +396,8 @@
     ]
   },
   "1715718849282094": {
-    "lastBalance": 446.2,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 431.2,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -418,7 +423,7 @@
   },
   "505755245757325": {
     "lastBalance": 39.95,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -439,12 +444,12 @@
   },
   "930248282851717": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": []
   },
   "1228370282243542": {
-    "lastBalance": 1228.71,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 1215.75,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -476,7 +481,7 @@
   },
   "477466964832908": {
     "lastBalance": 213.06,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-10-09",
@@ -491,8 +496,8 @@
     ]
   },
   "2571185629974578": {
-    "lastBalance": 484.67,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 460.88,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-09",
@@ -534,7 +539,7 @@
   },
   "1665359047899564": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-04",
@@ -554,8 +559,8 @@
     ]
   },
   "807970628972520": {
-    "lastBalance": 189.6,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 183.23,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -586,7 +591,7 @@
   },
   "2056137371779479": {
     "lastBalance": 1000,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-11",
@@ -611,8 +616,8 @@
     ]
   },
   "1482029193728114": {
-    "lastBalance": 450.37,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 434.04,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -627,8 +632,8 @@
     ]
   },
   "1549741276693032": {
-    "lastBalance": 310.77,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 299.61,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -638,8 +643,8 @@
     ]
   },
   "27746459988357300": {
-    "lastBalance": 366.44,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 355.16,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-03",
@@ -655,7 +660,7 @@
   },
   "979389858495936": {
     "lastBalance": 32.67,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-23",
@@ -676,7 +681,7 @@
   },
   "1566311618134890": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-11-05",
@@ -687,7 +692,7 @@
   },
   "894150533369622": {
     "lastBalance": 1000,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-10",
@@ -708,7 +713,7 @@
   },
   "1647812710293068": {
     "lastBalance": 999.99,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-08",
@@ -749,8 +754,8 @@
     ]
   },
   "1970811886924193": {
-    "lastBalance": 490.36,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 482.89,
+    "lastCheckedDate": "2026-12-12",
     "payments": [
       {
         "date": "2026-12-02",
@@ -771,17 +776,23 @@
   },
   "4966446833582290": {
     "lastBalance": 0,
-    "lastCheckedDate": "2026-12-11",
+    "lastCheckedDate": "2026-12-12",
     "payments": []
   },
   "626980552873984": {
-    "lastBalance": 71.82,
-    "lastCheckedDate": "2026-12-11",
-    "payments": []
+    "lastBalance": 321.81,
+    "lastCheckedDate": "2026-12-12",
+    "payments": [
+      {
+        "date": "2026-12-12",
+        "from": 71.82,
+        "to": 321.81
+      }
+    ]
   },
   "2196570097564640": {
-    "lastBalance": 1400.01,
-    "lastCheckedDate": "2026-12-11",
+    "lastBalance": 1391.92,
+    "lastCheckedDate": "2026-12-12",
     "payments": []
   }
 }
