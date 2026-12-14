@@ -71,33 +71,19 @@ function idxCell(n) {
 }
 
 // ----------------------------------------------------------------------------
-// Pendência de boleto do mês selecionado (bcMonth). Uma unidade entra no quadro
-// de cobrança quando está com saldo zerado OU quando não aparece no histórico
-// de recargas detectadas naquele mês. Contas no cartão, pós-pagas ou sem conta
-// não têm boleto e nunca são cobradas aqui.
-// ----------------------------------------------------------------------------
-
-// Acima deste saldo a unidade não é cobrada, mesmo sem recarga detectada no
-// mês: ainda tem verba rodando, então não há urgência de cobrança.
-const SALDO_CONFORTAVEL = 500;
-
-function motivosPendencia(acc, d) {
-  if (!boletoLog) return [];                          // histórico ainda carregando
-  if (!isManagedActive(acc) || !acc.id || acc.card || d.postpaid) return [];               // conta sem boleto (pós-paga/cartão)
-  if (d.loading) return [];                           // ainda buscando: não classifica
-  if (d.balance !== undefined && d.balance > SALDO_CONFORTAVEL) return [];
-  const m = [];
-  if (d.balance !== undefined && d.balance <= 0) m.push('zerado');
-  if (!bcPaidDate(acc.id))                     m.push('sem-recarga');
-  if (d.balErr || d.spendErr)                  m.push('sem-leitura');
-  return m;
+// A recarga registrada no mês selecionado define o pagamento.
+// O saldo serve apenas para exibição e ordenação das pendências.
+function isPendente(acc, d) {
+  return !!boletoLog && isManagedActive(acc) && !!acc.id && !acc.card &&
+    !d.postpaid && !bcPaidDate(acc.id);
 }
 
-// 'sem-leitura' sozinho não cobra ninguém — é só um aviso de que o dado
-// daquela conta não pôde ser lido nesta atualização.
-function isPendente(acc, d) {
-  const m = motivosPendencia(acc, d);
-  return m.includes('zerado') || m.includes('sem-recarga');
+function motivosPendencia(acc, d) {
+  if (!isPendente(acc, d)) return [];
+  const m = ['sem-recarga'];
+  if (d.balance !== undefined && d.balance <= 0) m.push('zerado');
+  if (d.balErr || d.spendErr) m.push('sem-leitura');
+  return m;
 }
 
 const MOTIVO_CHIP = {
@@ -167,13 +153,21 @@ function renderPendentes(rows) {
 
   const mesLbl = bcMonthLabel().toLowerCase();
 
+  if (boletoLogError) {
+    clear.style.display = 'none';
+    wrap.style.display = '';
+    document.getElementById('pend-sub').textContent = 'Histórico de pagamentos indisponível. Recarregue a página.';
+    document.getElementById('pend-total').textContent = '';
+    list.replaceChildren();
+    return;
+  }
   // nada pendente: mostra o "todo mundo em dia" (só depois do histórico carregar)
   if (!rows.length) {
     wrap.style.display = 'none';
     const podeAfirmar = !!boletoLog && bcEligible().length > 0;
     clear.style.display = podeAfirmar ? 'flex' : 'none';
     const sub = document.getElementById('pend-clear-sub');
-    if (sub) sub.textContent = `Nenhuma unidade com saldo zerado ou sem recarga detectada em ${mesLbl}.`;
+    if (sub) sub.textContent = `Todas as unidades com boleto tiveram recarga detectada em ${mesLbl}.`;
     return;
   }
 
@@ -290,17 +284,21 @@ function paintBalance(td, acc, d) {
 // todo mundo que abre o painel — não é por navegador.
 // ----------------------------------------------------------------------------
 let boletoLog = null;        // { data: {accId: {lastBalance, lastCheckedDate, payments[]}}, sha }
+let boletoLogError = false;
 let boletoLogChanged = false;
 let boletoLogPromise = null; // promise da 1ª carga, pra fetchAll aguardar antes de checar pagamentos
 const BOLETO_JUMP_MIN = 10;  // R$ mínimo de aumento pra contar como pagamento (evita ruído)
 
 async function loadBoletoLog() {
   try {
+    boletoLogError = false;
     const r = await storeGet('boleto-log');
-    boletoLog = { data: r.data || {}, sha: r.sha || null };
+    if (r.error || !r.data) throw new Error(r.error || 'Histórico indisponível');
+    boletoLog = { data: r.data, sha: r.sha || null };
   } catch (e) {
     console.warn('[boleto] falha ao carregar histórico', e);
-    boletoLog = { data: {}, sha: null };
+    boletoLog = null;
+    boletoLogError = true;
   }
   renderBoletoHistory();
   renderSaldos(); // coluna "pago" e a pendência dependem do boletoLog
@@ -374,7 +372,7 @@ function renderBoletoHistory() {
 let bcLog = null;        // { data: {'2026-07': {accId: {gerado:'2026-07-17', enviado:'...'}}}, sha }
 let bcMonth = new Date().toISOString().slice(0,7);
 
-function bcEligible() { return ACCOUNTS.filter(a => isManagedActive(a) && a.id && !a.card); }
+function bcEligible() { return ACCOUNTS.filter(a => isManagedActive(a) && a.id && !a.card && !fetchedData[a.id]?.postpaid); }
 
 function bcBillingUrl(acc) {
   return `https://www.facebook.com/ads/manager/account_settings/account_billing/?act=${acc.id}`;
@@ -445,7 +443,7 @@ function bcCells(acc) {
     : `<button class="btn btn-ghost" style="padding:3px 10px;font-size:11px;" onclick="bcToggle('${acc.id}','${field}')">${lbl}</button>`;
   tds[0].innerHTML = chk('gerado','gerar ○');
   tds[1].innerHTML = chk('enviado','enviar ○');
-  tds[2].innerHTML = paid
+  tds[2].innerHTML = !boletoLog ? '<span class="cell-na">—</span>' : paid
     ? `<span class="pill" style="background:#e6f7ee;color:var(--green);">✓ pago ${bcFmtDay(paid)}</span>`
     : '<span class="cell-na">—</span>';
   return tds;
@@ -473,7 +471,7 @@ function bcUpdateHeader() {
     if (bcPaidDate(acc.id)) nPag++;
   });
   document.getElementById('bc-progress').textContent =
-    `${nGer}/${accs.length} gerados · ${nEnv}/${accs.length} enviados · ${nPag}/${accs.length} pagos`;
+    `${nGer}/${accs.length} gerados · ${nEnv}/${accs.length} enviados · ${boletoLog ? nPag : "—"}/${accs.length} pagos`;
 }
 
 function onDateChange() {
